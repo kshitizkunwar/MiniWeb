@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="max-w-6xl mx-auto px-6 py-12">
+  <div class="bg-white rounded-2xl shadow-lg overflow-hidden grid grid-cols-1 md:grid-cols-2 gap-10">
+
+    <div class="bg-gray-100 flex items-center justify-center p-6">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}"
+             class="rounded-xl object-contain max-h-[420px] w-full">
+      {% else %}
+        <span class="text-gray-400">No Image Available</span>
+      {% endif %}
+    </div>
+
+    <div class="p-8">
+      <h1 class="text-3xl font-bold text-gray-800 mb-3">
+        {{ product.name }}
+      </h1>
+
+      <p class="text-gray-500 mb-4">
+        Category:
+        <span class="font-medium text-gray-700">{{ product.category }}</span>
+      </p>
+
+      <p class="text-gray-600 leading-relaxed mb-6">
+        {{ product.description }}
+      </p>
+
+      <div class="flex items-center gap-4 mb-6">
+        <span class="text-2xl font-bold text-blue-600">
+          RS {{ product.price }}
+        </span>
+
+        {% if product.stock_quantity > 0 %}
+          <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
+            In Stock
+          </span>
+        {% else %}
+          <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm">
+            Out of Stock
+          </span>
+        {% endif %}
+      </div>
+
+      <div class="flex gap-4">
+        <a href="{% url 'main' %}"
+           class="flex-1 text-center border border-gray-300 text-gray-700 py-3 rounded-lg
+                  hover:bg-gray-100 transition">
+          Back to Home
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock content %}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="//cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/alertify.min.css" />
+</head>
+<body class="bg-cyan-400"></body>
+  <header class="bg-[#FFFFFF30]">
+    <nav class="flex items-center justify-between px-12 h-16 lg:gap-8">
+        <a href="#" class="text-2xl font-bold border-2 px-2 py-1 whitespace-nowrap">Renew</a>
+        <div class="dropdown-menu absolute -top-full left-0 max-lg:bg-[#FFFFFF30] w-full flex flex-col gap-6
+         items-center py-2 text-lg font-bold lg:static lg:flex-row lg:justify-between">
+            <ul class="flex flex-col items-center gap-6 lg:flex-row lg:gap-8 ">
+                <li class="hover:text-orange-400"><a href="{% url 'main' %}">Home</a></li>
+                <li class="hover:text-orange-400"> <a href="{% url 'form' %}">Form</a></li>
+                <li class="hover:text-orange-400"><a href="{% url 'table' %}">Table</a></li>
+            </ul>
+            <div class="flex flex-col items-center gap-6 lg:flex-row lg:gap-8">
+                {% if request.user.is_authenticated %}
+                   <button class="hover:text-orange-400"><a href="{% url 'log_out' %}">Logout</a></button>
+                   {% else %}
+                    <button class="hover:text-orange-400"><a href="{% url 'log_in' %}">Login</a></button>
+                <button class="bg-orange-400 rounded-lg px-2 py-1"><a href="{% url 'signup' %}">Sign Up</a></button>
+                {% endif %}
+               
+  
+            </div>
+
+        </div>
+        <div class="toggle-button lg:hidden">
+            <i class="fa-solid fa-bars fa-lg"></i>
+        </div>
+    </nav>
+  </header> 
+  {% block content %}
+    
+  {% endblock content %} 
+  {% if messages %}
+    {% for message in messages %}
+    <script>
+         alertify.set('notifier','position', 'top-right');
+ alertify.success('{{message}}');
+  
+    </script>
+      
+    {% endfor %}
+      
+    {% endif %}
+  <script>
+    const toggleBtn=document.querySelector(".toggle-button");
+    const dropdown=document.querySelector(".dropdown-menu");
+
+    toggleBtn.addEventListener("click", () => {
+        dropdown.classList.toggle('top-16');
+    })
+  </script>
+</body>
+</html>

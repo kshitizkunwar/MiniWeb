@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="flex justify-center items-center min-h-screen">
+<div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-lg">
+<h2 class="text-2xl font-bold mb-6 text-center bg-white text-gray-800 py-3 px-2">
+      Update Product
+    </h2>
+    <form action="{% url 'update' data.id  %}" method="POST" enctype="multipart/form-data" class="space-y-4">
+        {% csrf_token %}
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+          Product Name
+        </label>
+        <input
+          type="text" name="product_name" value="{{data.name}}" placeholder="Enter product name"
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          required>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1"> Price </label>
+        <input type="number" name="price" value="{{data.price}}" placeholder="Enter price" class="w-full px-4 py-2 border rounded-lg 
+        focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1"> Category </label>
+        <select name="category" class="w-full px-4 py-2 border rounded-lg 
+                focus:outline-none focus:ring-2 focus:ring-blue-500">
+           <option value="">Select category</option>
+
+  <option value="Electronics"
+    {% if data.category == "Electronics" %}selected{% endif %}>
+    Electronics
+  </option>
+
+  <option value="Fashion"
+    {% if data.category == "Fashion" %}selected{% endif %}>
+    Fashion
+  </option>
+
+  <option value="Books"
+    {% if data.category == "Books" %}selected{% endif %}>
+    Books
+  </option>
+
+  <option value="Home & Kitchen"
+    {% if data.category == "Home & Kitchen" %}selected{% endif %}>
+    Home & Kitchen
+  </option>
+        </select>
+        </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1"> Description </label>
+        <textarea name="description" rows="4" placeholder="Enter product description"
+        class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">{{data.description}}</textarea>
+      </div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">
+        Product Image
+      </label>
+      
+      <button type="button"
+        class="relative px-6 py-3 border-2 border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:border-blue-500 hover:text-blue-600 transition-all duration-200 overflow-hidden">
+      
+        <span>Choose Image</span>
+      
+        <input type="file" name="image" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+         {% if data.image %}value="{{ data.image }}" 
+          {% endif %} />
+      </button>
+      <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg
+      font-semibold hover:bg-blue-700 transition"> Update </button>
+    </form>
+  </div>
+  </div>
+{% endblock content %}
